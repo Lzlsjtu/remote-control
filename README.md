@@ -7,7 +7,7 @@ CloudCLI 直接读写 `~/.claude`，所以 Claude 桌面版里每个项目的会
 ## 手机上怎么用
 
 1. 打开手机上的 Tailscale App，确认已连接。
-2. 用浏览器打开 <http://100.127.100.22:3001>。
+2. 用浏览器打开 `http://<本机 Tailscale 地址>:3001`。地址在电脑上运行 `tailscale ip -4` 可以查到，启动脚本启动时也会打印。
 3. 登录：用户名 `admin`，密码见同目录的 `LOGIN.txt`。
 4. 点左上角菜单：**Projects** 按项目查看会话，**Conversations** 列出最近的所有会话。点开任意一个即可查看记录并继续对话。
 5. 点右上角设置，把 Language 改成「简体中文」。
@@ -29,7 +29,7 @@ CloudCLI 直接读写 `~/.claude`，所以 Claude 桌面版里每个项目的会
 
 | 要做的事 | 操作 |
 |---|---|
-| 服务是否在运行 | 浏览器打开 <http://100.127.100.22:3001/health>，返回 `"status":"ok"` 即在运行 |
+| 服务是否在运行 | 浏览器打开 `http://<本机 Tailscale 地址>:3001/health`，返回 `"status":"ok"` 即在运行 |
 | 手动启动 | 双击 `start-cloudcli.cmd`，运行期间窗口保持打开 |
 | 停止 | 双击 `stop-cloudcli.cmd` |
 | 立即启动一次自启任务 | 命令行运行 `schtasks /run /tn "CloudCLI Remote"` |
@@ -48,14 +48,14 @@ CloudCLI 直接读写 `~/.claude`，所以 Claude 桌面版里每个项目的会
 
 ## 注意事项
 
-- **密码等同于本机 Claude Code 的完整执行权限。** 你的 Tailscale 网络里除了自己的设备还有别人的设备（`xyhmacbook-air`），不要把地址和密码发给他人。
+- **密码等同于本机 Claude Code 的完整执行权限。** 同一个 Tailscale 网络里的所有设备都能打开这个页面，其中可能有别人的设备，不要把地址和密码发给他人。
 - 你的 Git 全局用户名和邮箱原本就没有设置，这里保持原样。要用 CloudCLI 的 Source Control 面板提交，需要先设置。
 - 如果 Windows 弹出「Windows 安全中心警报」（Node.js JavaScript Runtime），请点「允许访问」。点「取消」会生成拦截规则，导致手机连不上。
 
 ## 打不开时
 
 1. 确认手机的 Tailscale 已连接，电脑的 Tailscale 在线。
-2. 在电脑浏览器打开 <http://100.127.100.22:3001/health>，应返回 `"status":"ok"`。没有返回就运行 `schtasks /run /tn "CloudCLI Remote"`，或双击 `start-cloudcli.cmd`。
+2. 在电脑浏览器打开 `http://<本机 Tailscale 地址>:3001/health`，应返回 `"status":"ok"`。没有返回就运行 `schtasks /run /tn "CloudCLI Remote"`，或双击 `start-cloudcli.cmd`。
 3. 仍然不行，在**管理员** PowerShell 里放行 Node.js，然后重试：
 
    ```powershell
@@ -67,7 +67,7 @@ CloudCLI 直接读写 `~/.claude`，所以 Claude 桌面版里每个项目的会
 在 `cloudcli` 目录执行：
 
 ```powershell
-npm install --prefix E:\project\remote-control\cloudcli @cloudcli-ai/cloudcli@新版本号 --save-exact
+npm install @cloudcli-ai/cloudcli@<新版本号> --save-exact
 ```
 
 npm 12 默认不执行依赖包的安装脚本，所以更新或重装之后 `better-sqlite3` 的原生文件会丢失，服务起不来。补回的方法二选一：
