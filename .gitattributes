@@ -1,3 +1,6 @@
 # Windows 批处理和 PowerShell 脚本必须保持 CRLF 换行，否则 cmd.exe 解析会出错。
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
+
+# Shell 脚本必须保持 LF 换行。
+*.sh text eol=lf

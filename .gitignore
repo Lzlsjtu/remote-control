@@ -6,3 +6,4 @@ cloudcli/node_modules/
 
 # 运行日志。
 logs/
+.DS_Store

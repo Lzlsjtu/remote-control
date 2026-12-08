@@ -4,7 +4,8 @@ rem Starts CloudCLI bound to this PC's Tailscale address, so only devices on you
 rem   start-cloudcli.cmd        interactive: server output stays in this window
 rem   start-cloudcli.cmd /log   unattended: server output goes to logs\cloudcli.log
 set "PORT=3001"
-set "ROOT=%~dp0"
+rem This script lives in the repo's windows folder; CloudCLI itself and logs are shared at the repo root.
+set "ROOT=%~dp0..\
 set "APP=%ROOT%cloudcli\node_modules\@cloudcli-ai\cloudcli\dist-server\server\modules\cli\cli.js"
 if not exist "%APP%" (
   echo [ERROR] CloudCLI is not installed: %APP%
